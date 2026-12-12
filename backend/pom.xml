@@ -39,7 +39,7 @@
         <!-- Mesmas versoes que a java-nfe declara, fixadas aqui para que nenhum BOM troque por uma versao Jakarta -->
         <javax-jaxb-api.version>2.3.1</javax-jaxb-api.version>
         <javax-jaxb-impl.version>2.3.1</javax-jaxb-impl.version>
-        <javax-jaxb-core.version>2.3.0.1</javax-jaxb-core.version>
+        <javax-jaxb-core.version>4.0.9</javax-jaxb-core.version>
         <archunit.version>1.5.1</archunit.version>
     </properties>
 
