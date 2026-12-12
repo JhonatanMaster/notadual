@@ -1,0 +1,38 @@
+# Backend do NotaDual para rodar atras de um proxy reverso com HTTPS, como o Traefik do Dokploy.
+#
+# Este arquivo nao publica porta no host de proposito. Quem recebe o trafego e o proxy, que alcanca o
+# backend pela porta 8080 na rede interna. No Dokploy, o dominio e o HTTPS sao cadastrados na aba Domains
+# do servico, e o proprio Dokploy acrescenta as labels do Traefik e a rede dokploy-network.
+#
+# O mesmo arquivo serve para o ambiente de teste e para o de producao. O que muda entre eles vem das
+# variaveis de ambiente, cadastradas no painel do Dokploy e nunca no Git.
+
+services:
+  backend:
+    build:
+      # O contexto e a raiz do repositorio, porque a imagem leva os XSD da pasta schemas
+      context: ..
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      NOTADUAL_CORS_ORIGENS: ${NOTADUAL_CORS_ORIGENS:?defina NOTADUAL_CORS_ORIGENS}
+      # Ajustes da JVM sem reconstruir a imagem, por exemplo limite de heap
+      JDK_JAVA_OPTIONS: ${NOTADUAL_JAVA_OPTS:-}
+    expose:
+      - "8080"
+    # Sistema de arquivos somente leitura, sem privilegio extra e sem capacidades do kernel
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # O heap da JVM e 75 por cento deste limite. Teste pode usar menos memoria que producao
+    mem_limit: ${NOTADUAL_MEM_LIMIT:-1536m}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

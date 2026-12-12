@@ -1,0 +1,9 @@
+# Perfil de desenvolvimento na maquina do programador
+notadual:
+  cors:
+    # Servidor de desenvolvimento do Vite
+    origens-permitidas: ${NOTADUAL_CORS_ORIGENS:http://localhost:5173}
+
+logging:
+  level:
+    br.com.notadual: DEBUG

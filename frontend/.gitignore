@@ -1,0 +1,22 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencias e build
+node_modules
+dist
+dist-ssr
+coverage
+*.local
+
+# Variaveis de ambiente com valores reais, so o modelo entra no repositorio
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store

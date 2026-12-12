@@ -1,0 +1,15 @@
+# Perfil do servidor. Sem valor padrao para o que muda por instalacao, para falhar cedo se faltar variavel.
+server:
+  # Atras do proxy reverso, o protocolo e o IP real chegam por X-Forwarded-For e X-Forwarded-Proto
+  forward-headers-strategy: native
+
+notadual:
+  cors:
+    origens-permitidas: ${NOTADUAL_CORS_ORIGENS}
+  sefaz:
+    pasta-schemas: ${NOTADUAL_SCHEMAS_PASTA}
+
+logging:
+  level:
+    root: INFO
+    br.com.notadual: INFO

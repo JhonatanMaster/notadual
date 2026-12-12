@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* O modo escuro e controlado pela classe dark no html, aplicada pelo ThemeProvider */
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Tokens de design do NotaDual.
+
+  Toda cor da interface sai daqui. Os componentes do shadcn usam os nomes deles (background, card,
+  foreground), que apontam para os tokens do NotaDual logo abaixo. Assim, trocar uma cor e mexer em
+  um lugar so, e o modo escuro e so outro conjunto de valores para os mesmos nomes.
+
+  muted e a superficie discreta e muted-foreground o texto secundario, como no shadcn.
+  As cores de status passam de 4.5 para 1 de contraste sobre bg e surface (WCAG 2.2 AA).
+  O magenta e exclusivo do ambiente de homologacao e nao pode ser usado em mais nada.
+*/
+:root {
+  --primary: #4338ca;
+  --primary-foreground: #ffffff;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --ring: #4338ca;
+  --destructive: #b91c1c;
+
+  --status-autorizada: #15803d;
+  --status-rejeitada: #b91c1c;
+  --status-pendente: #1d4ed8;
+  --status-incerta: #c2410c;
+  --status-cancelada: #475569;
+  --status-denegada: #9f1239;
+  --status-rascunho: #52525b;
+
+  --env-homolog: #a21caf;
+  --env-homolog-faixa-bg: #a21caf;
+  --env-homolog-faixa-fg: #ffffff;
+
+  /* Nomes esperados pelos componentes do shadcn */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--text);
+  --accent: var(--muted);
+  --accent-foreground: var(--text);
+  --input: var(--border);
+  --radius: 0.5rem;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--text);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--text);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  color-scheme: light;
+}
+
+.dark {
+  --primary: #a5b4fc;
+  --primary-foreground: #1e1b4b;
+  --bg: #0b1120;
+  --surface: #111827;
+  --text: #f1f5f9;
+  --muted: #1e293b;
+  --muted-foreground: #cbd5e1;
+  --border: #334155;
+  --ring: #a5b4fc;
+  --destructive: #f87171;
+
+  --status-autorizada: #4ade80;
+  --status-rejeitada: #f87171;
+  --status-pendente: #60a5fa;
+  --status-incerta: #fb923c;
+  --status-cancelada: #94a3b8;
+  --status-denegada: #fb7185;
+  --status-rascunho: #a1a1aa;
+
+  --env-homolog: #e879f9;
+  --env-homolog-faixa-bg: #3b0764;
+  --env-homolog-faixa-fg: #e879f9;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-status-autorizada: var(--status-autorizada);
+  --color-status-rejeitada: var(--status-rejeitada);
+  --color-status-pendente: var(--status-pendente);
+  --color-status-incerta: var(--status-incerta);
+  --color-status-cancelada: var(--status-cancelada);
+  --color-status-denegada: var(--status-denegada);
+  --color-status-rascunho: var(--status-rascunho);
+  --color-env-homolog: var(--env-homolog);
+  --color-env-homolog-faixa-bg: var(--env-homolog-faixa-bg);
+  --color-env-homolog-faixa-fg: var(--env-homolog-faixa-fg);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Numeros alinhados em coluna, importante em valores e quantidades */
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Foco sempre visivel para quem navega pelo teclado */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /*
+    Borda do modo homologacao. Fica num pseudo elemento fixo por cima de tudo e sem capturar clique,
+    para nao mexer no layout nem sumir com rolagem.
+  */
+  html[data-env="homolog"]::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    border: 4px solid var(--env-homolog);
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
