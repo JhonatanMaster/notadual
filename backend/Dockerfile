@@ -8,7 +8,7 @@
 # sem Maven e sem o cache de dependencias, o que deixa a imagem menor e com menos coisa para atacar.
 
 # ========== Build
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.10.0-eclipse-temurin-27 AS build
 WORKDIR /build
 
 # Os pom.xml entram antes do codigo e as dependencias sao baixadas nesta etapa, para o Docker
