@@ -29,7 +29,7 @@ RUN --mount=type=cache,target=/root/.m2 \
     mvn -B -q -f backend/pom.xml -DskipTests package
 
 # ========== Execucao
-FROM eclipse-temurin:21-jre-noble
+FROM eclipse-temurin:25-jre-noble
 
 # Usuario sem privilegio e com UID fixo, para o dono do certificado montado por volume ser previsivel
 RUN groupadd --system --gid 10001 notadual \
