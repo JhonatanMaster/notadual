@@ -1,0 +1,51 @@
+# Configuracao comum a todos os perfis. Valores sensiveis e de ambiente vem sempre de variavel de ambiente.
+spring:
+  application:
+    name: notadual
+  main:
+    banner-mode: "off"
+  profiles:
+    # Sem perfil informado roda como local. O container define SPRING_PROFILES_ACTIVE=prod
+    default: local
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  # Erro devolvido ao cliente nunca traz mensagem interna, pilha nem nome de classe
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: false
+    whitelabel:
+      enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+      # Sem os grupos liveness e readiness, que o Boot 4 liga por padrao e listaria na resposta
+      probes:
+        enabled: false
+  info:
+    env:
+      enabled: false
+
+notadual:
+  cors:
+    origens-permitidas: ${NOTADUAL_CORS_ORIGENS:}
+  sefaz:
+    pasta-schemas: ${NOTADUAL_SCHEMAS_PASTA:../../schemas/PL_010h}
+
+logging:
+  level:
+    # A java-nfe e a java-certificado registram em INFO o XML enviado e recebido e o CNPJ do certificado
+    br.com.swconsultoria: WARN
+    org.apache.axis2: WARN
+    org.apache.commons.httpclient: WARN
+    httpclient.wire: "OFF"

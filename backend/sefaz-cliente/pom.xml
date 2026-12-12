@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>br.com.notadual</groupId>
+        <artifactId>notadual-backend</artifactId>
+        <version>0.2.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>sefaz-cliente</artifactId>
+    <name>NotaDual sefaz-cliente</name>
+    <description>Unico modulo que conhece a java-nfe. Configuracao, assinatura e comunicacao com a SEFAZ</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>br.com.swconsultoria</groupId>
+            <artifactId>java-nfe</artifactId>
+            <exclusions>
+                <!--
+                    O xalan 2.7.0 vem pelo axis2-jaxws, que a java-nfe nao usa nas chamadas da SEFAZ.
+                    Ele tem vulnerabilidades conhecidas e se registra como TransformerFactory padrao da
+                    JVM, trocando o transformador do JDK usado na assinatura. Os testes deste modulo
+                    provam a assinatura e a montagem da chamada sem ele.
+                -->
+                <exclusion>
+                    <groupId>xalan</groupId>
+                    <artifactId>xalan</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- A java-nfe usa javax.xml.bind sem declarar a API, que saiu do JDK no Java 11 -->
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <!-- Os testes usam os XSD oficiais versionados na raiz do repositorio -->
+                        <notadual.schemas.pasta>${project.basedir}/../../schemas/PL_010h</notadual.schemas.pasta>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- Publica o gerador de certificado de teste para os outros modulos, sem copia -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>test-jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

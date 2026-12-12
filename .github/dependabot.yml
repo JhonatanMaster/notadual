@@ -1,0 +1,24 @@
+# Atualizacao automatica de dependencias do NotaDual
+# O Dependabot abre pull request com a versao nova, e o CI roda nela antes do merge.
+# Nas actions e na imagem Docker ele troca tambem o SHA e o digest fixados
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker
+    directory: /backend
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: maven
+    directory: /backend
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly

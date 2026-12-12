@@ -1,0 +1,20 @@
+# Contexto do build da imagem do backend (docker build -f backend/Dockerfile .)
+# Entra so o que a imagem precisa. Segredo e artefato local nunca vao para o contexto.
+**
+
+!backend/pom.xml
+!backend/sefaz-cliente/pom.xml
+!backend/sefaz-cliente/src/**
+!backend/app/pom.xml
+!backend/app/src/**
+!schemas/PL_010h/**
+
+**/target/
+**/node_modules/
+**/.env
+**/.env.*
+**/*.pfx
+**/*.p12
+**/*.pem
+**/*.key
+**/*.jks
