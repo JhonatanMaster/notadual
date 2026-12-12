@@ -1,0 +1,9 @@
+# Donos dos arquivos que controlam a seguranca do repositorio
+# Mudanca nestes caminhos exige revisao do dono antes do merge, quando a protecao
+# da branch pedir revisao de code owner.
+# TODO: trocar @DONO_DO_REPOSITORIO pelo usuario do GitHub quando o remoto existir
+
+/.github/            @DONO_DO_REPOSITORIO
+/scripts/            @DONO_DO_REPOSITORIO
+/.gitleaks.toml      @DONO_DO_REPOSITORIO
+/backend/Dockerfile  @DONO_DO_REPOSITORIO

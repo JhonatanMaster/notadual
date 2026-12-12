@@ -1,0 +1,7 @@
+# Issue em branco desligada para que todo relato passe pelo aviso de nao colar dados reais
+blank_issues_enabled: false
+contact_links:
+  # TODO: trocar pela URL de security/advisories/new do repositorio quando o remoto for criado
+  - name: Reportar vulnerabilidade de segurança (privado)
+    url: https://docs.github.com/pt/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
+    about: Não abra issue pública. Use a aba Security do repositório, opção Report a vulnerability, conforme o SECURITY.md.

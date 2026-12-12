@@ -1,0 +1,59 @@
+name: Sugerir funcionalidade
+description: Uma ideia ou necessidade nova
+title: "[funcionalidade] "
+labels: ["funcionalidade"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Explique primeiro o problema e depois a solução que você imagina.
+
+        **Não cole XML real, CNPJ, CPF, chave de acesso, nomes de clientes, certificado, senha nem
+        token.** Issues são públicas. Use dados fictícios nos exemplos.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema isso resolve
+      description: Quem é afetado e em que situação.
+    validations:
+      required: true
+  - type: textarea
+    id: solucao
+    attributes:
+      label: Solução proposta
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+  - type: input
+    id: norma
+    attributes:
+      label: Norma relacionada (se for exigência fiscal)
+      placeholder: "ex. NT 2025.002, regra de validação, Ajuste SINIEF"
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Cálculo de IBS, CBS ou IS
+        - Emissão de NFe
+        - Emissão de NFCe
+        - Eventos
+        - DANFE ou DANFCe
+        - Cadastros e tabelas fiscais
+        - Certificado e segurança
+        - Telas e usabilidade
+        - Outra
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: Não colei dados reais (CNPJ, CPF, chave de acesso, nomes, certificado, senha ou token).
+          required: true
+        - label: Procurei nas issues abertas e não achei a mesma sugestão.
+          required: true

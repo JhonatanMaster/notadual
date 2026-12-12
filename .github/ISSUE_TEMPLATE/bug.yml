@@ -1,0 +1,94 @@
+name: Relatar bug
+description: Algo não funciona como deveria
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por relatar. Antes de enviar, leia com atenção.
+
+        **Não cole XML real, CNPJ, CPF, chave de acesso, inscrição estadual, nome ou endereço de cliente,
+        certificado, senha, token nem conteúdo de `.env`.** Se precisar de um XML para reproduzir o
+        problema, troque os dados por valores fictícios. Issues são públicas e ficam no histórico.
+
+        **Vulnerabilidade de segurança não é bug comum.** Não abra issue: siga o `SECURITY.md` e use
+        o reporte privado da aba Security.
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu
+      description: Descreva o problema em poucas linhas.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passo a passo para reproduzir
+      placeholder: |
+        1. Acessar ...
+        2. Preencher ...
+        3. Clicar em ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: obtido
+    attributes:
+      label: Resultado obtido
+      description: Mensagem de erro, cStat e motivo da SEFAZ, se houver.
+    validations:
+      required: true
+  - type: dropdown
+    id: documento
+    attributes:
+      label: Documento envolvido
+      options:
+        - NFe (modelo 55)
+        - NFCe (modelo 65)
+        - Evento (cancelamento, CCe, inutilização)
+        - DANFE ou DANFCe
+        - Cadastro ou tabelas fiscais
+        - Outro
+    validations:
+      required: true
+  - type: dropdown
+    id: ambiente
+    attributes:
+      label: Ambiente
+      options:
+        - Homologação
+        - Produção
+        - Instalação local de desenvolvimento
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão ou commit
+      placeholder: "ex. master de 11/12/2026 ou hash do commit"
+  - type: input
+    id: uf
+    attributes:
+      label: UF do emitente
+      placeholder: "ex. SP"
+  - type: textarea
+    id: xml
+    attributes:
+      label: Trecho do XML com dados fictícios (opcional)
+      description: Só o grupo relevante (por exemplo o grupo IBSCBS de um item), com CNPJ, CPF, chave e nomes trocados por valores fictícios.
+      render: xml
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: Não colei dados reais (CNPJ, CPF, chave de acesso, nomes, certificado, senha ou token).
+          required: true
+        - label: Procurei nas issues abertas e não achei o mesmo problema.
+          required: true
