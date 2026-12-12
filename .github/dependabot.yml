@@ -12,11 +12,26 @@ updates:
     directory: /backend
     schedule:
       interval: weekly
+    # Trocar a versao principal do Java e decisao de fase, com ADR e teste com a SEFAZ, nao atualizacao
+    # automatica. A imagem do Maven entra inteira porque o Dependabot le a tag 3.9 com sufixo temurin 21
+    # como versao do Maven e propoe trocar o Java junto. As tags usadas sao flutuantes e recebem as correcoes
+    # do Java 21 a cada build
+    ignore:
+      - dependency-name: eclipse-temurin
+        update-types: ["version-update:semver-major"]
+      - dependency-name: maven
 
   - package-ecosystem: maven
     directory: /backend
     schedule:
       interval: weekly
+    # A java-nfe precisa do JAXB no pacote javax, linha 2.3. A linha 4 ja e Jakarta e quebra a leitura e a
+    # assinatura do XML. Motivo no ADR 0007
+    ignore:
+      - dependency-name: javax.xml.bind:jaxb-api
+        update-types: ["version-update:semver-major"]
+      - dependency-name: com.sun.xml.bind:*
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: /frontend
