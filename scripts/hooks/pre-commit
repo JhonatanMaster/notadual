@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Hook de pre commit do NotaDual
+#
+# Barra o commit em tres casos.
+#   1. Arquivo proibido no stage. Configuracao local de assistente (pasta .claude,
+#      CLAUDE.md, CLAUDE.local.md, .mcp.json, settings.local.json) ou certificado e
+#      chave (pfx, p12, pem, key, jks, keystore), sem diferenciar maiusculas.
+#   2. Linha NOME=valor com valor preenchido no .env.example da raiz que esta no
+#      stage. O modelo da raiz so pode ter nomes. Os .env.example de subpastas, como
+#      o da infra no repositorio privado, levam exemplos ficticios e por isso ficam
+#      de fora desta conferencia, mas continuam passando pelo gitleaks.
+#   3. Segredo encontrado pelo gitleaks no que esta no stage.
+#
+# Usa o gitleaks instalado na maquina e, se nao houver, a imagem Docker oficial com
+# a mesma versao e o mesmo digest do CI. Sem nenhum dos dois o commit e barrado,
+# porque commit sem verificacao e justamente o caso que o hook existe para evitar.
+#
+# Este arquivo e igual nos repositorios publico e privado. Para instalar, rodar o
+# instalador que fica na pasta scripts
+
+set -euo pipefail
+
+# Mesma imagem do workflow .github/workflows/seguranca.yml. Trocar nos dois juntos
+imagem_gitleaks="zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+
+raiz="$(git rev-parse --show-toplevel)"
+cd "$raiz"
+
+# Lista separada por NUL para nao quebrar com espaco, acento ou quebra de linha no nome
+proibidos="$(git -c core.quotePath=false diff --cached --name-only -z --diff-filter=ACMRT \
+  | grep -z -i -E '(^|/)\.claude/|(^|/)CLAUDE(\.local)?\.md$|(^|/)\.mcp\.json$|(^|/)settings\.local\.json$|\.(pfx|p12|pem|key|jks|keystore)$' \
+  | tr '\0' '\n' || true)"
+
+if [ -n "$proibidos" ]; then
+  echo "Commit bloqueado. Arquivos proibidos no stage:"
+  echo "$proibidos"
+  echo "Remova com: git restore --staged <arquivo>"
+  exit 1
+fi
+
+# Confere o conteudo do stage, e nao o da pasta, porque e ele que vai para o commit.
+# Mostra so o nome da variavel, nunca o valor
+if git diff --cached --name-only --diff-filter=ACMRT -- .env.example | grep -q .; then
+  preenchidas="$(git show :.env.example | tr -d '\r' \
+    | grep -E '^[[:space:]]*(export[[:space:]]+)?[A-Za-z_][A-Za-z0-9_]*[[:space:]]*=[[:space:]]*[^[:space:]]' \
+    | sed -E 's/^[[:space:]]*(export[[:space:]]+)?([A-Za-z_][A-Za-z0-9_]*).*/\2/' || true)"
+  if [ -n "$preenchidas" ]; then
+    echo "Commit bloqueado. O .env.example tem valor preenchido nas variaveis:"
+    echo "$preenchidas"
+    echo "Deixe so o nome seguido de sinal de igual, sem valor."
+    exit 1
+  fi
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --redact -v .
+elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+  # No Git Bash do Windows o caminho precisa vir com a letra da unidade e sem a
+  # conversao automatica do MSYS, senao o volume nao e montado.
+  # O repositorio entra somente leitura e o safe.directory evita a recusa do Git
+  # por dono diferente da pasta montada
+  origem="$(pwd -W 2>/dev/null || pwd)"
+  MSYS_NO_PATHCONV=1 docker run --rm \
+    -v "$origem:/repo:ro" -w /repo \
+    -e GIT_CONFIG_COUNT=1 \
+    -e GIT_CONFIG_KEY_0=safe.directory \
+    -e GIT_CONFIG_VALUE_0=/repo \
+    "$imagem_gitleaks" \
+    git --staged --redact -v /repo
+else
+  echo "Commit bloqueado. Gitleaks nao encontrado e Docker indisponivel."
+  echo "Instale o gitleaks (https://github.com/gitleaks/gitleaks) ou inicie o Docker."
+  exit 1
+fi

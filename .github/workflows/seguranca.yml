@@ -1,0 +1,42 @@
+name: seguranca
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seguranca-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gitleaks:
+    name: Procurar segredos com gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Action fixada pelo SHA do commit da tag, porque a tag pode ser movida
+      - name: Baixar o codigo com todo o historico
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Usa a imagem Docker oficial em vez da action do gitleaks, que exige licenca
+      # paga quando o repositorio pertence a uma organizacao.
+      # A imagem e fixada pela versao e pelo digest, para que uma tag republicada nao
+      # troque o binario sem revisao. O repositorio entra somente leitura e o
+      # safe.directory evita a recusa do Git por dono diferente da pasta montada.
+      # A mesma versao e o mesmo digest estao no hook scripts/hooks/pre-commit
+      - name: Rodar gitleaks
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/repo:ro" -w /repo \
+            -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_CONFIG_VALUE_0=/repo \
+            zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git --redact -v /repo

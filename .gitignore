@@ -1,0 +1,51 @@
+# Configuracao local de assistentes e ferramentas, nunca versionar
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+**/settings.local.json
+.envrc
+
+# Variaveis de ambiente com valores reais, so o modelo vazio entra no repositorio
+.env
+.env.*
+!.env.example
+
+# Certificados, chaves e keystores, sem diferenciar maiusculas, porque no Linux o
+# Git diferencia e um CERT.PFX passaria pelo padrao em minusculas
+*.[pP][fF][xX]
+*.[pP]12
+*.[pP][eE][mM]
+*.[kK][eE][yY]
+*.[jJ][kK][sS]
+*.keystore
+*.p7b
+*.der
+# Chaves SSH
+id_rsa*
+id_ed25519*
+
+# Build
+target/
+node_modules/
+dist/
+
+# IDE
+.idea/
+.vscode/
+nb-configuration.xml
+*.iml
+
+# Logs
+*.log
+
+# Documentos fiscais reais usados em teste local, nunca publicar
+amostras-reais/
+
+# Arquivos temporarios da CLI do Supabase
+supabase/.temp/
+
+# Dumps e backups de banco
+*.dump
+*.backup
+*.sql.gz

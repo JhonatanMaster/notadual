@@ -1,0 +1,9 @@
+# Configuracao do gitleaks do NotaDual
+# Usa todas as regras padrao, sem nenhuma excecao. O .env.example tambem passa pelo
+# gitleaks, e o hook de pre commit ainda barra qualquer valor preenchido no da raiz.
+# Qualquer excecao futura precisa de revisao antes de entrar aqui.
+
+title = "NotaDual gitleaks"
+
+[extend]
+useDefault = true
