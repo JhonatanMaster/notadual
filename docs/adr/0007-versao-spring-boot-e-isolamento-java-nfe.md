@@ -89,3 +89,10 @@ Regras de isolamento:
   `application.yml` corta esses pacotes em WARN, e um teste garante isso.
 - Existe a java-nfe 4.3.3 no Maven Central. A fase 2 usa a 4.3.1 do plano. A atualização fica para
   quando a emissão começar, com os mesmos testes servindo de rede de proteção.
+- **Atualização de 12/12/2026.** A java-nfe passou para a 4.3.3, que traz as classes dos eventos novos
+  da reforma (211122, 211134, 412150 e 412154) e os grupos `TEstornoCredNFe` e
+  `TIdentificacaoAdicional`. A mesma versão trocou a impressão Jasper por HTML e PDF e passou a trazer
+  em escopo compile Thymeleaf, OGNL, OpenHTMLtoPDF, PDFBox 2.0.24 e ZXing 3.2.1. Essas bibliotecas
+  foram excluídas no `sefaz-cliente`, porque o NotaDual faz a impressão própria na fase 11, e o teste
+  `ImpressaoJavaNfeForaDeUsoTest` impede o uso do pacote de impressão da biblioteca. Os testes de
+  assinatura, XSD, XXE e status continuaram passando sem mudança.

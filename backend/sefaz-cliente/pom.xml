@@ -29,6 +29,29 @@
                     <groupId>xalan</groupId>
                     <artifactId>xalan</artifactId>
                 </exclusion>
+                <!--
+                    Desde a 4.3.3 a java-nfe traz a geracao de DANFE em HTML e PDF, com Thymeleaf, OGNL,
+                    OpenHTMLtoPDF, PDFBox 2.0.24 e ZXing 3.2.1 em escopo compile. O NotaDual nao usa esse
+                    pacote, que fica para a fase 11 com impressao propria, e essas bibliotecas antigas so
+                    aumentariam a superficie de ataque e a imagem. As classes de impressao da java-nfe so
+                    carregam essas dependencias quando chamadas, e o IsolamentoJavaNfeTest impede o uso.
+                -->
+                <exclusion>
+                    <groupId>org.thymeleaf</groupId>
+                    <artifactId>thymeleaf</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.openhtmltopdf</groupId>
+                    <artifactId>openhtmltopdf-pdfbox</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.google.zxing</groupId>
+                    <artifactId>core</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.google.zxing</groupId>
+                    <artifactId>javase</artifactId>
+                </exclusion>
             </exclusions>
         </dependency>
         <!-- A java-nfe usa javax.xml.bind sem declarar a API, que saiu do JDK no Java 11 -->
@@ -40,6 +63,12 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Teste de arquitetura que impede o uso da impressao da java-nfe, cujas dependencias foram excluidas -->
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

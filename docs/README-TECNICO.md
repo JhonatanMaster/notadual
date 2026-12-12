@@ -67,7 +67,7 @@ notadual/
   backend/
     pom.xml              POM pai, Spring Boot 4.2.0, Java 21, versões fixas do JAXB javax
     Dockerfile           build multi-stage, runtime JRE 21, usuário sem root (UID 10001), healthcheck
-    sefaz-cliente/       única dependência da java-nfe 4.3.1
+    sefaz-cliente/       única dependência da java-nfe 4.3.3
       CertificadoA1             abre o PFX, zera a senha, expõe só titular e validade
       ConfiguracaoSefazFactory  monta a configuração da java-nfe e recusa produção nesta fase
       ServicoStatusSefaz        consulta NfeStatusServico4 e devolve cStat, xMotivo e latência
@@ -105,7 +105,7 @@ notadual/
 |---|---|---|
 | Java | 21 (LTS) | Imagem `eclipse-temurin:21-jre-noble` |
 | Spring Boot | 4.2.0 | Spring Framework 7.1, Tomcat embutido, Jackson 3 no Boot e Jackson 2 na java-nfe |
-| java-nfe | 4.3.1 | Com java-certificado 3.17, Axis2 1.7.5 e JAXB javax 2.3.1. Existe a 4.3.3, ver ADR 0007 |
+| java-nfe | 4.3.3 | Com java-certificado 3.17, Axis2 1.7.5 e JAXB javax 2.3.1. Traz os schemas dos eventos novos da reforma (211122, 211134, 412150, 412154). A impressão da biblioteca (Thymeleaf, PDFBox, ZXing) fica excluída do build, ver ADR 0007 |
 | JUnit | 6.1 | Gerenciado pelo Boot |
 | Maven | 3.9 ou mais novo | Exigido pelo enforcer, com Java 21 ou mais novo |
 | Node e npm | 22 e 10 | |
