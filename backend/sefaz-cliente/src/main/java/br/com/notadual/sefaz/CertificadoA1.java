@@ -37,7 +37,10 @@ public final class CertificadoA1 {
      * String, que o Java nao deixa apagar, entao a copia em String vive ate o coletor de lixo passar.
      * Por isso a senha nunca deve chegar aqui como String desde a origem.
      *
-     * @param pfx bytes do arquivo PFX ou P12
+     * A java-certificado guarda a referencia do array e rele o PFX a cada conexao com a SEFAZ. Por
+     * isso o certificado fica com uma copia propria, e quem chamou pode zerar o array dele em seguida.
+     *
+     * @param pfx bytes do arquivo PFX ou P12, copiados antes de abrir
      * @param senha senha do PFX, zerada antes de o metodo retornar
      * @return certificado aberto
      */
@@ -45,7 +48,7 @@ public final class CertificadoA1 {
         Objects.requireNonNull(pfx, "pfx");
         Objects.requireNonNull(senha, "senha");
         try {
-            Certificado certificado = CertificadoService.certificadoPfxBytes(pfx, new String(senha));
+            Certificado certificado = CertificadoService.certificadoPfxBytes(pfx.clone(), new String(senha));
             // Sem este modo a biblioteca registra o certificado como protocolo https global da JVM,
             // e duas empresas usando a SEFAZ ao mesmo tempo trocariam de certificado entre si
             certificado.setModoMultithreading(true);
