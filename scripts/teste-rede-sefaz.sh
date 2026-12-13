@@ -13,6 +13,10 @@
 #       Alcancavel. A SEFAZ respondeu e so pediu o certificado.
 #   rc=35, rc=56 ou rc=58
 #       Alcancavel. O TLS abriu e parou porque a SEFAZ exige certificado de cliente.
+#   rc=60
+#       Alcancavel. A conexao abriu, mas o servidor usa certificado da ICP Brasil,
+#       que nao vem na lista de autoridades do Linux. O backend nao depende dessa
+#       lista, pois a java-nfe confere a SEFAZ com a cadeia ICP Brasil propria.
 #   rc=28 (timeout) ou rc=7 (conexao recusada)
 #       Problema. Repetir em outro horario e conferir o status no portal da SEFAZ.
 #       Se so a VPS falhar e outro computador conseguir, e bloqueio de IP. Pedir
@@ -48,5 +52,10 @@ for url in \
   https://hom1.nfe.fazenda.gov.br/NFeDistribuicaoDFe/NFeDistribuicaoDFe.asmx
 do
   r=$(curl -s --proto '=https' -o /dev/null -w "http=%{http_code} conexao=%{time_connect}s" --connect-timeout 10 -m 20 "$url"); rc=$?
-  echo "rc=$rc $r  $url"
+  case $rc in
+    0|35|56|58|60) situacao="ALCANCADA" ;;
+    6) situacao="FALHA DNS" ;;
+    *) situacao="FALHA REDE" ;;
+  esac
+  echo "$situacao rc=$rc $r  $url"
 done
