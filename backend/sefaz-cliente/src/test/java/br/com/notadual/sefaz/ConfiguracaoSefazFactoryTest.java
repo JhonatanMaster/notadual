@@ -1,5 +1,6 @@
 package br.com.notadual.sefaz;
 
+import br.com.swconsultoria.certificado.CertificadoService;
 import br.com.swconsultoria.nfe.dom.ConfiguracoesNfe;
 import br.com.swconsultoria.nfe.dom.enuns.AmbienteEnum;
 import br.com.swconsultoria.nfe.dom.enuns.DocumentoEnum;
@@ -19,6 +20,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -104,6 +106,17 @@ class ConfiguracaoSefazFactoryTest {
         assertThat(aberto.vencidoEm(Instant.now())).isFalse();
         assertThat(aberto.vencidoEm(Instant.now().plus(3, ChronoUnit.DAYS))).isTrue();
         assertThat(aberto.toString()).doesNotContain(new String(certificado.senha()));
+    }
+
+    @Test
+    void certificadoContinuaUtilizavelDepoisDeZerarOPfxDeQuemChamou() throws Exception {
+        byte[] pfx = certificado.pfx();
+        CertificadoA1 aberto = CertificadoA1.carregar(pfx, certificado.senha());
+
+        // O diagnostico zera o array logo depois de abrir, e a java-certificado rele o PFX ao conectar
+        Arrays.fill(pfx, (byte) 0);
+
+        assertThat(CertificadoService.getKeyStore(aberto.certificado())).isNotNull();
     }
 
     /**
