@@ -3,7 +3,7 @@
 **A nota do IVA dual.** Emissor web de NFe (modelo 55) e NFCe (modelo 65) feito desde o início para a
 Reforma Tributária, com IBS, CBS e Imposto Seletivo calculados, explicados e validados antes de chegar à SEFAZ.
 
-> Situação atual: **fase 2 concluída no código, validação na VPS pendente** (esqueleto do backend e do frontend). Ainda não emite notas. Veja
+> Situação atual: **fase 2 concluída e validada na VPS** (esqueleto do backend e do frontend). Ainda não emite notas. Veja
 > [Situação do projeto](#situação-do-projeto).
 
 ---
@@ -43,7 +43,7 @@ municípios, e a CBS, da União.
 
 | Item | Situação |
 |---|---|
-| Fase atual | **Fase 2 concluída no código, validação na VPS pendente** (esqueleto do backend e do frontend). Próxima: fase 3, banco multiempresa |
+| Fase atual | **Fase 2 concluída e validada na VPS** (esqueleto do backend e do frontend). Próxima: fase 3, banco multiempresa |
 | O que já existe | Backend Java 21 com Spring Boot 4 e health check, cliente da SEFAZ que assina XML e consulta o status do serviço em homologação, imagem Docker, frontend com menu, tema claro e escuro e modo homologação pela rota, CI com build e testes. Antes disso: proteção contra segredos, ADRs, schemas oficiais PL_010h, licença e guias |
 | O que ainda não existe | Emissão de notas, banco de dados, login, cadastro de empresa e certificado |
 
