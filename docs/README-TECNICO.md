@@ -3,7 +3,7 @@
 Documento para engenheiros que vão manter ou revisar o NotaDual. O README comercial está em
 [`../README.md`](../README.md). As decisões de arquitetura ficam em [`adr/`](adr/), uma por arquivo.
 
-> Situação: **fase 2 concluída no código, validação na VPS pendente**. As seções 2.1, 3.1, 11 e 14 descrevem o que já existe. As demais
+> Situação: **fase 2 concluída e validada na VPS**. As seções 2.1, 3.1, 11 e 14 descrevem o que já existe. As demais
 > descrevem a arquitetura **planejada** e serão confirmadas ou corrigidas conforme as fases forem
 > entregues.
 
