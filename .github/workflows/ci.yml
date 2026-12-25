@@ -70,3 +70,24 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  banco:
+    name: Banco (migrations, RLS e schema.sql)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o codigo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Aplica as migrations duas vezes num Postgres descartavel, roda as guardas de RLS e de papeis,
+      # o teste de isolamento entre tenants, o de encerramento da plataforma, o da auditoria em
+      # repeatable read e a prova de sensibilidade, que precisa terminar com SENSIBILIDADE OK, e
+      # regenera o schema.sql
+      - name: Migrations e testes do banco
+        run: bash scripts/gerar-schema.sh
+
+      # O schema.sql versionado precisa ser o mesmo que as migrations geram
+      - name: Conferir o schema.sql
+        run: git diff --exit-code supabase/schema.sql
