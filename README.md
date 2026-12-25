@@ -3,8 +3,8 @@
 **A nota do IVA dual.** Emissor web de NFe (modelo 55) e NFCe (modelo 65) feito desde o início para a
 Reforma Tributária, com IBS, CBS e Imposto Seletivo calculados, explicados e validados antes de chegar à SEFAZ.
 
-> Situação atual: **fase 2 concluída e validada na VPS** (esqueleto do backend e do frontend). Ainda não emite notas. Veja
-> [Situação do projeto](#situação-do-projeto).
+> Situação atual: **fase 3 em andamento** (banco multiempresa com isolamento por empresa, começando pelo
+> banco de homologação). Ainda não emite notas. Veja [Situação do projeto](#situação-do-projeto).
 
 ---
 
@@ -43,15 +43,16 @@ municípios, e a CBS, da União.
 
 | Item | Situação |
 |---|---|
-| Fase atual | **Fase 2 concluída e validada na VPS** (esqueleto do backend e do frontend). Próxima: fase 3, banco multiempresa |
-| O que já existe | Backend Java 21 com Spring Boot 4 e health check, cliente da SEFAZ que assina XML e consulta o status do serviço em homologação, imagem Docker, frontend com menu, tema claro e escuro e modo homologação pela rota, CI com build e testes. Antes disso: proteção contra segredos, ADRs, schemas oficiais PL_010h, licença e guias |
-| O que ainda não existe | Emissão de notas, banco de dados, login, cadastro de empresa e certificado |
+| Fase atual | **Fase 3 em andamento**: banco multiempresa com isolamento por empresa (RLS), aplicado primeiro no banco de homologação |
+| O que já existe | Banco com contas, membros e empresas separados por cliente, com testes automáticos que provam que um cliente não lê nem altera os dados de outro. Cada pessoa pode ter vários papéis (dono, gestor, emissor, caixa, vendedor, comercial, recebimento e contador) e cada conta tem sempre um único dono, protegido pelo próprio banco, que só sai passando a propriedade para outra pessoa. Base do console da plataforma no banco, com papel separado, que pode suspender, reativar e cancelar contas, mas só consegue excluir uma conta cancelada depois de gerado o dossiê daquele cancelamento e vencido o prazo de exportação. Auditoria da plataforma com hash encadeado, guardada por 5 anos, que nenhum usuário do NotaDual consegue alterar ou apagar antes do prazo. Usuários de banco próprios para o backend, sem poder de administração. Backend Java 21 com Spring Boot 4 e health check, cliente da SEFAZ que assina XML e consulta o status do serviço em homologação, imagem Docker, frontend com menu, tema claro e escuro e modo homologação pela rota, CI com build, testes e conferência do banco. Antes disso: proteção contra segredos, ADRs, schemas oficiais PL_010h, licença e guias |
+| Banco de homologação | Migrations 0001 a 0007 aplicadas e testadas em 25/12/2026 |
+| O que ainda não existe | Emissão de notas, login, telas de cadastro de empresa e certificado, telas do console da plataforma e geração do dossiê |
 
 Esta seção é atualizada ao fim de cada fase.
 
 ## Como rodar localmente
 
-Requisitos: JDK 21, Maven 3.9, Node 22 e npm 10. Docker é opcional.
+Requisitos: JDK 21, Maven 3.9, Node 22 e npm 10. Docker é opcional, exceto para os testes do banco.
 
 **Backend**, na pasta `backend/`:
 
@@ -79,29 +80,60 @@ docker build -f backend/Dockerfile -t notadual-backend .
 docker run --rm -p 8080:8080 -e NOTADUAL_CORS_ORIGENS=http://localhost:5173 notadual-backend
 ```
 
+**Banco**, a partir da raiz do repositório (precisa de Docker):
+
+```bash
+bash scripts/gerar-schema.sh   # aplica as migrations duas vezes, roda os testes do banco e gera supabase/schema.sql
+```
+
+Regras das migrations em [`supabase/README.md`](supabase/README.md).
+
 Detalhes de cada parte no [README técnico](docs/README-TECNICO.md).
 
 ## Roteiro
+
+O roteiro tem duas trilhas. A **trilha A** é o MVP, que vem primeiro e termina com uma nota convertida
+para IBS e CBS autorizada na SEFAZ de homologação. A **trilha B** completa o sistema.
 
 | Fase | Entrega |
 |---|---|
 | 0 | Estrutura inicial dos repositórios e proteção contra segredos |
 | 1 | Licença, aviso de terceiros e guias de contribuição e segurança |
 | 2 | Esqueleto do backend e do frontend, CI e primeiro contato com a SEFAZ de homologação |
-| 3 | Banco multiempresa com isolamento por empresa |
+
+**Trilha A, MVP**
+
+| Fase | Entrega |
+|---|---|
+| 3 | Banco multiempresa com isolamento por cliente, papéis, console da plataforma e encerramento seguro |
 | 4 | Login com Google e modo homologação |
-| 5 | Cadastro da empresa, certificado A1 e CSC |
-| 6 | Tabelas fiscais de referência |
+| 5 | Cadastro da empresa e certificado A1 |
+| 6 | Tabelas fiscais mínimas da Reforma |
 | 7 | Motor de cálculo do IBS, da CBS e do IS |
-| 8 | Emissão de NFe |
-| 9 | Emissão de NFCe com QR Code v3 |
-| 10 | Cancelamento, carta de correção e inutilização |
-| 11 | DANFE e DANFCe |
-| 12 | Teste completo em homologação com IBS e CBS |
-| 13 | Contingência |
-| 14 | Notas recebidas e manifestação |
-| 15 | Fonte fiscal paga opcional |
-| 16 | Produção e observabilidade |
+| 8 | Conferidor de XML, com conversão da nota para IBS e CBS |
+| 9 | Emissão em homologação da NFe convertida |
+| 10 | Console da plataforma, exportação de XML e dossiê de encerramento |
+| 11 | Produção mínima |
+
+**Trilha B, sistema completo**
+
+| Fase | Entrega |
+|---|---|
+| 12 | Perfil fiscal da empresa (MEI, Simples, lucro presumido e lucro real), CSC e gestão de membros |
+| 13 | Produtos e tributação de mercadorias |
+| 14 | Emissão de NFe pela tela |
+| 15 | Precificação e consulta de preço |
+| 16 | PDV e NFCe com QR Code v3 |
+| 17 | Cancelamento, carta de correção e inutilização |
+| 18 | DANFE e DANFCe |
+| 19 | Teste completo em homologação com IBS e CBS |
+| 20 | Contingência |
+| 21 | Notas recebidas, manifestação e entrada de mercadoria |
+| 22 | API pública e servidor MCP |
+| 23 | Fonte fiscal paga opcional |
+| 24 | CTe, entrada e emissão |
+| 25 | MDFe, se houver pedido |
+| 26 | Produção e observabilidade |
 
 Detalhes técnicos de cada fase estão no [README técnico](docs/README-TECNICO.md).
 
